@@ -1,0 +1,45 @@
+<!-- SERVICE FORM SECTION -->
+<div class="section" style="background:#111;">
+<h2 style="color:gold;">Select Service & Get Consultation</h2>
+
+<form id="serviceForm" style="max-width:500px; margin:auto; text-align:left;">
+
+<label>Name:</label><br>
+<input type="text" id="name" required style="width:100%; padding:10px; margin:10px 0;"><br>
+
+<label>Phone Number:</label><br>
+<input type="tel" id="phone" required style="width:100%; padding:10px; margin:10px 0;"><br>
+
+<label>Select Services:</label><br>
+
+<input type="checkbox" value="Portfolio Management"> Portfolio Management<br>
+<input type="checkbox" value="KYC PAN Aadhaar"> KYC / PAN / Aadhaar Linking<br>
+<input type="checkbox" value="SIP Setup"> SIP / STP / SWP Setup<br>
+<input type="checkbox" value="Account Updates"> Bank / Nominee Updates<br>
+<input type="checkbox" value="Goal Planning"> Goal-based Planning<br>
+<input type="checkbox" value="Complaint Support"> Complaint Support<br>
+<input type="checkbox" value="Tax Reports"> Portfolio & Tax Reports<br>
+<input type="checkbox" value="E-Mandate"> E-Mandate / SIP Pause<br><br>
+
+<button type="submit" class="btn">Submit Inquiry</button>
+
+</form>
+</div>
+
+<script>
+document.getElementById("serviceForm").addEventListener("submit", function(e){
+e.preventDefault();
+
+let name = document.getElementById("name").value;
+let phone = document.getElementById("phone").value;
+
+let services = [];
+document.querySelectorAll('input[type=checkbox]:checked').forEach((el)=>{
+services.push(el.value);
+});
+
+let message = `New Inquiry:%0AName: ${name}%0APhone: ${phone}%0AServices: ${services.join(", ")}`;
+
+window.open(`https://wa.me/919711499067?text=${message}`, '_blank');
+});
+</script>
